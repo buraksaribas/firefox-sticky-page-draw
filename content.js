@@ -95,9 +95,10 @@
     /* Dock wrapper */
     .pd-dock {
       position: fixed;
-      bottom: 24px;
+      bottom: max(20px, calc(env(safe-area-inset-bottom, 0px) + 12px));
       left: 50%;
       transform: translateX(-50%);
+      max-width: calc(100vw - 16px);
       pointer-events: auto;
       z-index: 2;
       user-select: none;
@@ -159,6 +160,7 @@
       border-radius: 8px;
       color: rgba(255, 255, 255, 0.32);
       cursor: grab;
+      touch-action: none;
       flex-shrink: 0;
       transition: color 0.14s ease, background 0.14s ease;
     }
@@ -548,6 +550,54 @@
       border-radius: 999px;
       background: var(--pd-accent);
     }
+
+    @media (hover: none) {
+      .pd-btn[data-tip]::after,
+      .pd-brush-trigger[data-tip]::after,
+      .pd-grip[data-tip]::after {
+        display: none;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .pd-bar {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+        padding: 8px;
+        white-space: normal;
+      }
+      .pd-body {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+      }
+      .pd-sep {
+        display: none;
+      }
+      .pd-btn {
+        width: 36px;
+        height: 36px;
+      }
+      .pd-swatch {
+        width: 22px;
+        height: 22px;
+      }
+      .pd-picker-wrap {
+        width: 24px;
+        height: 24px;
+      }
+      .pd-picker {
+        width: 18px;
+        height: 18px;
+      }
+      .pd-brush-trigger {
+        height: 36px;
+      }
+      .pd-popover {
+        width: min(260px, calc(100vw - 24px));
+      }
+    }
   `;
 
   // State
@@ -604,11 +654,15 @@
     ctx = canvas.getContext("2d");
     resizeCanvas();
 
-    window.addEventListener("resize", () => {
+    const onViewportResize = () => {
       resizeCanvas();
       clampDockToViewport();
       scheduleRedraw();
-    });
+    };
+    window.addEventListener("resize", onViewportResize);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", onViewportResize);
+    }
     window.addEventListener("scroll", scheduleRedraw, { passive: true });
   }
 
@@ -1100,7 +1154,8 @@
     let offsetY = 0;
 
     handle.addEventListener("pointerdown", (e) => {
-      if (e.button !== 0) return;
+      if (!e.isPrimary) return;
+      if (e.pointerType === "mouse" && e.button !== 0) return;
       e.preventDefault();
       e.stopPropagation();
 

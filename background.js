@@ -28,17 +28,21 @@ browser.runtime.onMessage.addListener((msg, sender) => {
 });
 
 function setIcon(tabId, active) {
-  browser.action.setIcon({
-    tabId,
-    path: {
-      48: active ? "icons/icon48-on.png" : "icons/icon48-off.png",
-      96: active ? "icons/icon96-on.png" : "icons/icon96-off.png",
-    },
-  });
-  browser.action.setTitle({
-    tabId,
-    title: active
-      ? "Sticky Page Draw – Active (click to stop)"
-      : "Sticky Page Draw – Click to draw",
-  });
+  browser.action
+    .setIcon({
+      tabId,
+      path: {
+        48: active ? "icons/icon48-on.png" : "icons/icon48-off.png",
+        96: active ? "icons/icon96-on.png" : "icons/icon96-off.png",
+      },
+    })
+    .catch(() => {});
+  browser.action
+    .setTitle({
+      tabId,
+      title: active
+        ? "Sticky Page Draw – Active (click to stop)"
+        : "Sticky Page Draw – Click to draw",
+    })
+    .catch(() => {});
 }
