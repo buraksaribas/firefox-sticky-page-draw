@@ -27,25 +27,60 @@
 
   const SIZE_PRESETS = [2, 4, 8, 16];
 
+  const SVG_NS = "http://www.w3.org/2000/svg";
+
   const TOOL_ICONS = {
-    grip: '<circle cx="9" cy="6" r="1.3" fill="currentColor" stroke="none"/><circle cx="15" cy="6" r="1.3" fill="currentColor" stroke="none"/><circle cx="9" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="9" cy="18" r="1.3" fill="currentColor" stroke="none"/><circle cx="15" cy="18" r="1.3" fill="currentColor" stroke="none"/>',
-    pen: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4Z"/>',
-    eraser: '<path d="M20 20H7L3 16l11-11 7 7-1 8z"/><path d="M6.5 12.5l5 5"/>',
-    arrow:
-      '<line x1="5" y1="19" x2="19" y2="5"/><polyline points="9 5 19 5 19 15"/>',
-    rect: '<rect x="3" y="4" width="18" height="16" rx="2.5"/>',
-    ellipse: '<ellipse cx="12" cy="12" rx="9.5" ry="6.5"/>',
-    undo: '<polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 00-4-4H4"/>',
-    redo: '<polyline points="15 14 20 9 15 4"/><path d="M4 20v-7a4 4 0 014-4h12"/>',
-    eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',
-    eyeOff:
-      '<path d="M17.94 17.94A10.94 10.94 0 0112 19c-6.4 0-10-7-10-7a21.8 21.8 0 015.06-5.94"/><path d="M9.9 4.24A10.94 10.94 0 0112 5c6.4 0 10 7 10 7a21.8 21.8 0 01-2.16 3.19"/><line x1="2" y1="2" x2="22" y2="22"/>',
-    clear:
-      '<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/>',
-    close:
-      '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
-    collapse: '<polyline points="15 18 9 12 15 6"/>',
-    expand: '<polyline points="9 6 15 12 9 18"/>',
+    grip: [
+      ["circle", { cx: "9", cy: "6", r: "1.3", fill: "currentColor", stroke: "none" }],
+      ["circle", { cx: "15", cy: "6", r: "1.3", fill: "currentColor", stroke: "none" }],
+      ["circle", { cx: "9", cy: "12", r: "1.3", fill: "currentColor", stroke: "none" }],
+      ["circle", { cx: "15", cy: "12", r: "1.3", fill: "currentColor", stroke: "none" }],
+      ["circle", { cx: "9", cy: "18", r: "1.3", fill: "currentColor", stroke: "none" }],
+      ["circle", { cx: "15", cy: "18", r: "1.3", fill: "currentColor", stroke: "none" }],
+    ],
+    pen: [
+      ["path", { d: "M12 20h9" }],
+      ["path", { d: "M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4Z" }],
+    ],
+    eraser: [
+      ["path", { d: "M20 20H7L3 16l11-11 7 7-1 8z" }],
+      ["path", { d: "M6.5 12.5l5 5" }],
+    ],
+    arrow: [
+      ["line", { x1: "5", y1: "19", x2: "19", y2: "5" }],
+      ["polyline", { points: "9 5 19 5 19 15" }],
+    ],
+    rect: [["rect", { x: "3", y: "4", width: "18", height: "16", rx: "2.5" }]],
+    ellipse: [["ellipse", { cx: "12", cy: "12", rx: "9.5", ry: "6.5" }]],
+    undo: [
+      ["polyline", { points: "9 14 4 9 9 4" }],
+      ["path", { d: "M20 20v-7a4 4 0 00-4-4H4" }],
+    ],
+    redo: [
+      ["polyline", { points: "15 14 20 9 15 4" }],
+      ["path", { d: "M4 20v-7a4 4 0 014-4h12" }],
+    ],
+    eye: [
+      ["path", { d: "M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z" }],
+      ["circle", { cx: "12", cy: "12", r: "3" }],
+    ],
+    eyeOff: [
+      ["path", { d: "M17.94 17.94A10.94 10.94 0 0112 19c-6.4 0-10-7-10-7a21.8 21.8 0 015.06-5.94" }],
+      ["path", { d: "M9.9 4.24A10.94 10.94 0 0112 5c6.4 0 10 7 10 7a21.8 21.8 0 01-2.16 3.19" }],
+      ["line", { x1: "2", y1: "2", x2: "22", y2: "22" }],
+    ],
+    clear: [
+      ["polyline", { points: "3 6 5 6 21 6" }],
+      ["path", { d: "M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6" }],
+      ["path", { d: "M10 11v6" }],
+      ["path", { d: "M14 11v6" }],
+    ],
+    close: [
+      ["line", { x1: "18", y1: "6", x2: "6", y2: "18" }],
+      ["line", { x1: "6", y1: "6", x2: "18", y2: "18" }],
+    ],
+    collapse: [["polyline", { points: "15 18 9 12 15 6" }]],
+    expand: [["polyline", { points: "9 6 15 12 9 18" }]],
   };
 
   const TOOLBAR_STYLES = `
@@ -846,7 +881,7 @@
   function setDrawingsVisible(visible) {
     state.drawingsVisible = visible;
     if (visibilityBtn) {
-      visibilityBtn.innerHTML = svgIcon(TOOL_ICONS[visible ? "eye" : "eyeOff"]);
+      setButtonIcon(visibilityBtn, visible ? "eye" : "eyeOff");
       visibilityBtn.dataset.tip = visible
         ? "Hide drawings [H]"
         : "Show drawings [H]";
@@ -1015,11 +1050,31 @@
 
   // Toolbar helpers
 
-  function svgIcon(pathData, size = 15) {
-    return `<svg style="width:${size}px;height:${size}px;pointer-events:none;display:block"
-      viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-      stroke-linecap="round" stroke-linejoin="round"
-    >${pathData}</svg>`;
+  function createSvgIcon(iconKey, size = 15) {
+    const svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "2");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    svg.style.width = `${size}px`;
+    svg.style.height = `${size}px`;
+    svg.style.pointerEvents = "none";
+    svg.style.display = "block";
+
+    for (const [tag, attrs] of TOOL_ICONS[iconKey] || []) {
+      const el = document.createElementNS(SVG_NS, tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        el.setAttribute(k, v);
+      }
+      svg.appendChild(el);
+    }
+    return svg;
+  }
+
+  function setButtonIcon(btn, iconKey, size = 15) {
+    btn.replaceChildren(createSvgIcon(iconKey, size));
   }
 
   function createButton(id, tip, iconKey, extraClass = "") {
@@ -1028,7 +1083,7 @@
     btn.className = extraClass ? `pd-btn ${extraClass}` : "pd-btn";
     if (id) btn.id = id;
     if (tip) btn.dataset.tip = tip;
-    btn.innerHTML = svgIcon(TOOL_ICONS[iconKey]);
+    setButtonIcon(btn, iconKey);
     return btn;
   }
 
@@ -1099,7 +1154,7 @@
   function setCollapsed(value) {
     state.collapsed = value;
     if (value && state.brushOpen) setBrushOpen(false);
-    collapseBtn.innerHTML = svgIcon(TOOL_ICONS[value ? "expand" : "collapse"]);
+    setButtonIcon(collapseBtn, value ? "expand" : "collapse");
     collapseBtn.dataset.tip = value ? "Expand toolbar" : "Collapse toolbar";
     toolbarBody.classList.toggle("pd-collapsed", value);
     clampDockToViewport();
@@ -1239,7 +1294,7 @@
     grip.type = "button";
     grip.className = "pd-grip";
     grip.dataset.tip = "Drag to move · Double-click to center";
-    grip.innerHTML = svgIcon(TOOL_ICONS.grip, 14);
+    setButtonIcon(grip, "grip", 14);
     initDockDrag(grip);
     bar.appendChild(grip);
 
@@ -1388,7 +1443,9 @@
     sizeField.className = "pd-field";
     const sizeHead = document.createElement("div");
     sizeHead.className = "pd-field-head";
-    sizeHead.innerHTML = "<span>Stroke Size</span>";
+    const sizeTitle = document.createElement("span");
+    sizeTitle.textContent = "Stroke Size";
+    sizeHead.appendChild(sizeTitle);
     sizeValEl = document.createElement("span");
     sizeValEl.className = "pd-field-val";
     sizeHead.appendChild(sizeValEl);
@@ -1413,7 +1470,9 @@
     opField.className = "pd-field";
     const opHead = document.createElement("div");
     opHead.className = "pd-field-head";
-    opHead.innerHTML = "<span>Opacity</span>";
+    const opTitle = document.createElement("span");
+    opTitle.textContent = "Opacity";
+    opHead.appendChild(opTitle);
     opacityValEl = document.createElement("span");
     opacityValEl.className = "pd-field-val";
     opHead.appendChild(opacityValEl);
