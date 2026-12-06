@@ -1,31 +1,24 @@
 {
   "manifest_version": 3,
   "name": "Sticky Page Draw",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Draw on any web page with drawings that stay fixed in place even when scrolling. Perfect for annotations and notes.",
-  "permissions": ["activeTab", "scripting", "tabs"],
-  "host_permissions": ["http://*/*", "https://*/*"],
+  "icons": {
+    "48": "icons/icon48-on.png",
+    "96": "icons/icon96-on.png"
+  },
+  "permissions": ["activeTab", "scripting"],
   "action": {
-    "default_icon": { "48": "icons/icon48-off.png" },
+    "default_icon": {
+      "48": "icons/icon48-off.png",
+      "96": "icons/icon96-off.png"
+    },
     "default_title": "Sticky Page Draw – Click to draw"
   },
-  "content_scripts": [
-    {
-      "matches": ["http://*/*", "https://*/*"],
-      "js": ["content.js"],
-      "run_at": "document_idle"
-    }
-  ],
   "background": {
     "scripts": ["background.js"],
     "type": "module"
   },
-  "web_accessible_resources": [
-    {
-      "resources": ["content.js"],
-      "matches": ["<all_urls>"]
-    }
-  ],
   "browser_specific_settings": {
     "gecko": {
       "id": "buraksaribas@yahoo.com",

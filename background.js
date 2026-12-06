@@ -1,5 +1,3 @@
-const tabState = {};
-
 browser.action.onClicked.addListener(async (tab) => {
   try {
     await toggleDrawing(tab);
@@ -17,29 +15,25 @@ async function toggleDrawing(tab) {
       target: { tabId: tab.id },
       files: ["content.js"],
     });
-    await new Promise((r) => setTimeout(r, 120));
     res = await browser.tabs.sendMessage(tab.id, { action: "toggle" });
   }
-  const active = res && res.active;
-  tabState[tab.id] = active;
+  const active = Boolean(res && res.active);
   setIcon(tab.id, active);
 }
 
 browser.runtime.onMessage.addListener((msg, sender) => {
   if (msg.action === "stateChange" && sender.tab) {
-    tabState[sender.tab.id] = msg.active;
-    setIcon(sender.tab.id, msg.active);
+    setIcon(sender.tab.id, Boolean(msg.active));
   }
-});
-
-browser.tabs.onRemoved.addListener((tabId) => {
-  delete tabState[tabId];
 });
 
 function setIcon(tabId, active) {
   browser.action.setIcon({
     tabId,
-    path: { 48: active ? "icons/icon48-on.png" : "icons/icon48-off.png" },
+    path: {
+      48: active ? "icons/icon48-on.png" : "icons/icon48-off.png",
+      96: active ? "icons/icon96-on.png" : "icons/icon96-off.png",
+    },
   });
   browser.action.setTitle({
     tabId,
